@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Abul Basar Roky | Research portfolio</title>
+<meta name="claude:search" content="A black, white and maroon research portfolio for a mechatronics engineer applying to robotics PhD programs. A fixed maroon sidebar holds the profile and section menu. Project cards run live, draggable 3D simulations: a hospital robot, drones, a powered prosthetic leg, a cobot cell. It also has publications, a playable 3D hospital floor, videos, experience, certifications, a CV viewer and contact details. Similar to an academic homepage.">
+<meta name="description" content="Md. Abul Basar Roky, Mechatronics Engineer (RUET). Intelligent robotic systems: safe navigation, aerial estimation, assistive robotics and physical AI.">
+<meta property="og:title" content="Md. Abul Basar Roky | Research portfolio">
+<meta property="og:image" content="img/avatar.jpg">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<!-- Layout only. To change any text, edit content.js -->
+
+<div id="progress"></div>
+<aside class="side">
+ <a class="me" href="#top" id="me">
+  <span class="idc"><svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92"/><g><circle class="dot" cx="92" cy="0" r="5"/><circle class="dot w" cx="-92" cy="0" r="3"/></g></svg>
+   <b id="pName"></b><svg class="sur" id="pSur" viewBox="0 0 300 100" aria-hidden="true"></svg><img id="avImg" alt=""><canvas id="avEdge" aria-hidden="true"></canvas><span class="hi" id="hi" aria-hidden="true"></span></span>
+  <span class="rl" id="pRole"></span></a>
+ <nav aria-label="Sections"><div class="scroll" id="navLinks">
+  <a href="#current">Current work</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#featured">Featured work</a><a href="#projects">Projects</a><a href="#videos">Videos</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#activities">Activities</a><a href="#cv">CV</a>
+ </div></nav>
+ <a class="cbtn" href="#contact">Contact</a>
+</aside>
+
+<main>
+<header class="hero" id="about"><div class="wrap">
+ <div class="hcontact" id="hContact"></div>
+ <h1 id="pHead"></h1>
+ <p class="intro" id="pIntro"></p>
+ <div class="mosaic" id="mosaic"></div>
+ <p class="small" id="mosHint">Move across a picture to run its simulation.</p>
+ <div class="facts glance" id="glance"></div>
+</div></header>
+
+<section class="loopsec"><div class="wrap">
+ <div>
+  <h2>One loop, four robots</h2>
+  <p id="pCap"></p>
+  <div class="ltabs" id="loopTabs" role="group" aria-label="Choose a robot"></div>
+  <div class="who" id="pEdu"></div>
+  <div class="cta" id="pCta"></div>
+ </div>
+ <canvas id="loopCv" aria-label="Animated loop of perceive, estimate, decide, control and act, shown for each of my robots"></canvas>
+</div></section>
+
+<section id="current"><div class="wrap">
+ <h2>Current work</h2><p class="lead">Two studies in progress. Results will appear here when they are ready.</p>
+ <div class="projs" id="nowGrid"></div>
+</div></section>
+
+<section id="news"><div class="wrap">
+ <h2 class="rv">News</h2>
+ <p class="lead rv">Recent milestones in research, releases and work.</p>
+ <div class="list" id="newsList"></div>
+</div></section>
+
+<section id="research"><div class="wrap">
+ <h2 class="rv">Research themes</h2>
+ <p class="lead rv" id="resSum"></p>
+ <div class="themes" id="themeGrid"></div>
+ <div class="areas rv"><b>Interests</b><div class="chips" id="resAreas"></div></div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+ <h2 class="rv">Publications and manuscripts</h2>
+ <p class="lead rv">Published and accepted work first, then manuscripts under review and submitted. Statuses are current as of December 2026.</p>
+ <div class="filters" id="pubF" role="group" aria-label="Filter publications by status"></div>
+ <div class="list" id="pubList"></div>
+</div></section>
+
+<section id="featured" class="band"><div class="wrap">
+ <h2 class="rv" id="ftTitle"></h2>
+ <p class="lead rv" id="ftPaper"></p>
+ <div class="thesis">
+  <div class="rv"><h3>The problem</h3><p id="ftProb"></p><h3>What I built</h3><p id="ftBuilt"></p><div class="facts" id="ftFacts"></div></div>
+  <div class="rv"><div id="ftCharts"></div><p class="small" id="ftNote"></p></div>
+ </div>
+ <div class="gal rv" id="ftGal"></div>
+ <div class="note rv" id="ftHw"></div>
+
+ <h3 class="sub">Try it: price and veto in motion</h3>
+ <p class="lead">Switch the planner between culture-aware and geometric, turn prayer time on and off, and watch the swept-path filter (red area) stop the robot whenever its next 0.6 s of motion would reach a person.</p>
+ <div class="simw">
+  <div class="simc"><canvas id="simCv" aria-label="Top-down simulation of a car-like robot crossing a hospital floor with wards, a prayer room and walking people"></canvas></div>
+  <div class="panel">
+   <div><label>Route planner</label><div class="seg" id="segPlan"><button data-v="1" aria-pressed="true">Culture-aware</button><button data-v="0" aria-pressed="false">Geometric</button></div></div>
+   <div><label>Prayer time</label><div class="seg" id="segPray"><button data-v="1" aria-pressed="true">On</button><button data-v="0" aria-pressed="false">Off</button></div></div>
+   <div><label>Crowd</label><div class="seg" id="segCrowd"><button data-v="8" aria-pressed="false">8</button><button data-v="16" aria-pressed="true">16</button><button data-v="26" aria-pressed="false">26</button></div></div>
+   <div class="seg"><button id="simPlay" aria-pressed="true">Pause</button><button id="simReset">Restart</button></div>
+   <div class="stat" aria-live="polite"><span>Trips completed</span><b id="sTrips">0</b><span>Last trip time</span><b id="sTime">-</b><span>Steps in prayer room</span><b id="sPray">0</b><span>Filter vetoes</span><b id="sVeto">0</b><span>Contacts</span><b id="sHit">0</b></div>
+  </div>
+ </div>
+ <p class="small">An illustration written for this page, not the benchmark itself: the people here walk at random and yield to the robot. Staff wear white coats, patients wear pale green, family attendants walk in pairs, and some people use wheelchairs. Drag to look around.</p>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <h2 class="rv">Projects</h2>
+ <p class="lead rv">Each card is a live 3D simulation. Drag to look around, expand it to fill the screen, or switch to Photos for real images. "How it works" gives the signal flow and where the evidence stops.</p>
+ <div class="pfil" id="projF" role="group" aria-label="Filter projects by category"></div>
+ <div class="projs" id="pGrid"></div>
+ <h3 class="sub">Other builds</h3>
+ <div class="others" id="others"></div>
+</div></section>
+
+<section id="videos" class="band"><div class="wrap">
+ <h2 class="rv">Videos</h2>
+ <p class="lead rv">Demonstrations from work and projects. Click a video to play it here.</p>
+ <div class="vgrid" id="vGrid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <h2 class="rv">Experience and honours</h2>
+ <p class="lead rv">Industry work in robotic cells, research in the RUET robotics lab, and recognition along the way.</p>
+ <div class="xp">
+  <ul class="tl2" id="expTl"></ul>
+  <div class="aw" id="awGrid"></div>
+ </div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap">
+ <h2 class="rv">Education</h2>
+ <p class="lead rv">Degree, thesis and the training behind my research.</p>
+ <div class="edu">
+  <div><ul class="tl" id="eduTl"></ul></div>
+  <div class="ints" id="eduSide"></div>
+ </div>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+ <h2 class="rv">Certifications</h2>
+ <p class="lead rv">Courses and professional certifications, newest first. Click a certificate to view it.</p>
+ <div class="filters" id="certF" role="group" aria-label="Filter certifications by category"></div>
+ <div class="cgrid" id="certGrid"></div>
+</div></section>
+
+<section id="skills" class="band"><div class="wrap">
+ <h2 class="rv">Skills</h2>
+ <p class="lead rv">Pick a skill to see where I used it, or pick a project to see what went into it.</p>
+ <div class="skp" id="skProj" role="group" aria-label="Show the skills behind a project"></div>
+ <div class="skx"><div id="skGroups"></div><aside id="skInfo" aria-live="polite"></aside></div>
+</div></section>
+
+<section id="activities"><div class="wrap">
+ <h2 class="rv">Co-curricular activities</h2>
+ <p class="lead rv">Football, running, clubs and service alongside engineering. Click a photo to open it.</p>
+ <div class="wall" id="actWall"></div>
+ <div class="acts" id="actGrid"></div>
+</div></section>
+
+<section id="cv" class="band"><div class="wrap cvw">
+ <div><h2>Curriculum vitae</h2><p class="lead" id="cvNote"></p><div class="cta"><button class="p" data-cv="0">Read the CV</button><a class="s" id="cvGet" href="#" download>Download PDF</a></div></div>
+ <div class="cvp" id="cvPages"></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+ <div><h2 id="cTitle"></h2><p id="cText"></p><div class="cta" id="cCta"></div></div>
+ <div class="cbox"><span>Email</span><b id="cMail"></b><span>Location</span><b id="cLoc"></b></div>
+</div></section>
+
+<footer><div class="wrap"><div id="fLinks"></div><div id="fText"></div></div></footer>
+
+</main>
+<div class="cvb" id="cvBox" role="dialog" aria-modal="true" aria-label="Curriculum vitae">
+ <div class="cvbar"><b>Curriculum vitae</b><span id="cvPg"></span><a id="cvDl" href="#" download>Download PDF</a><button id="cvX">Close</button></div>
+ <div class="cvs" id="cvScroll" tabindex="0"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+ <button class="x" id="lbX" aria-label="Close">&times;</button>
+ <button class="pv" id="lbP" aria-label="Previous image">&lsaquo;</button>
+ <button class="nx" id="lbN" aria-label="Next image">&rsaquo;</button>
+ <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script src="content.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
