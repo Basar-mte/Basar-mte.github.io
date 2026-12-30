@@ -109,7 +109,7 @@ window.SITE = {
     { status: "Accepted", year: "2026",
       title: "Hybrid reconstruction approaches for occluded regions in multi-person gait recognition",
       authors: "Roky, M. A. B., et al.",
-      venue: "IEEE CSDE 2026",
+      venue: "11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering (IEEE CSDE 2026)",
       note: "Accepted for publication. Grew out of my undergraduate thesis.",
       link: "https://www.researchgate.net/publication/420018394_Hybrid_Reconstruction_Approaches_for_Occluded_Regions_in_Multi-Person_Gait_Recognition", linkText: "ResearchGate" },
     { status: "Under review", year: "2026",
