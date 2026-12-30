@@ -1006,13 +1006,34 @@ const sweepTiles = (t, dt) => TILES.forEach(o => {
   if (!o.over) { const q = (t / 12 + o.i / 3) % 1; o.want = q < .12 ? ease(q / .12) : q < .62 ? 1 : q < .74 ? 1 - ease((q - .62) / .12) : 0; }
   o.p += (o.want - o.p) * Math.min(1, dt * (o.over ? 14 : 8)); o.el.style.setProperty('--p', o.p.toFixed(4));
 });
-let tPrev = null;
-let slow = 0, turn = 0, seen = 0;
+let tPrev = null, turn = 0;
+/* slower graphics: lower the 3D resolution first, then take turns drawing.
+   Frames are judged by the median gap over about 1.5 s, so one-off stalls (a scene compiling
+   as it scrolls in, a tab switch) do not count. The resolution comes back once frames are fast
+   again; a raise that makes them slow again waits twice as long before the next try.
+   A drop is judged over up to two steps (one step can hide behind the screen's fixed frame
+   times). If frames are no faster, the drop is undone and the slow mark moves up: the cause is
+   something else, such as a browser holding frames to 30 per second on battery. */
+const RES = { buf: [], span: 0, med: 16.7, cut: 30, from: 1, base: 0, steps: 0, calm: 2, since: 0, raised: false };
+const tune = raw => {
+  if (raw <= 0 || raw > 1000) return;
+  RES.buf.push(raw); RES.span += raw;
+  if (RES.span < 1500 || RES.buf.length < 20) return;
+  const b = RES.buf.sort((x, y) => x - y), med = RES.med = b[b.length >> 1], q = S3.quality;
+  RES.buf = []; RES.span = 0; RES.since++;
+  if (med < 20) RES.cut = 30;
+  if (RES.base) {
+    if (med <= RES.base * .9) RES.base = 0;
+    else if (RES.steps < 2 && q > .45) { S3.setQuality(q * .82); RES.steps++; RES.since = 0; return; }
+    else { S3.setQuality(RES.from); RES.cut = Math.max(RES.cut, med * 1.3); RES.base = 0; RES.since = 0; return; }
+  }
+  if (med > RES.cut && q > .45) { if (RES.raised && RES.since <= 2) RES.calm = Math.min(RES.calm * 2, 40); RES.from = q; RES.base = med; RES.steps = 1; S3.setQuality(q * .82); RES.since = 0; RES.raised = false; }
+  else if (med < 20 && q < 1 && RES.since >= RES.calm) { S3.setQuality(Math.min(1, q / .82)); RES.since = 0; RES.raised = true; }
+};
 const loop = now => {
   const raw = tPrev == null ? 0 : now - tPrev, dt = Math.min(.05, raw / 1000); tPrev = now; const t = now / 1000; clockT = t; clockD = dt;
-  /* slower graphics: lower the 3D resolution first, then take turns drawing */
-  if (S3 && raw < 1500 && !window.FULL3D) { slow = slow * .96 + raw * .04; if (++seen > 70 && slow > 30 && S3.quality > .45) { S3.setQuality(S3.quality * .82); seen = 20; } }
-  const live = ANIMS.filter(a => a.vis && a.w), share = S3 && S3.quality <= .46 && slow > 45; turn++;
+  if (S3 && !window.FULL3D) tune(raw);
+  const live = ANIMS.filter(a => a.vis && a.w), share = S3 && S3.quality <= .46 && RES.med > 45; turn++;
   if (!RM) sweepTiles(t, dt);
   if (simVis && (S.run || simView.v && simView.v.s.held) && !(share && turn % 2)) { if (S.run) step(share ? Math.min(.05, dt * 2) : dt); drawSim(); }
   if (!RM && L.vis && !(share && turn % 2)) { stepLoop(share ? dt * 2 : dt); drawLoop(); }
